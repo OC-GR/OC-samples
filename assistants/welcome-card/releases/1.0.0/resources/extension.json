@@ -1,0 +1,20 @@
+{
+  "id": "samples.welcome-card",
+  "version": "1.0.0",
+  "api": 1,
+  "label": "Project welcome",
+  "event": "chat.opened",
+  "input": {},
+  "parameters": {
+    "team": 80
+  },
+  "output": {
+    "team": 80,
+    "guideEn": 80,
+    "guideZh": 80
+  },
+  "entryClass": "org.ocgr.samples.welcome.WelcomeCardHandler",
+  "defaults": {
+    "team": "Orch Chat"
+  }
+}

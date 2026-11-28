@@ -1,0 +1,18 @@
+[
+  {
+    "type": "text",
+    "key": "title",
+    "variant": "caption"
+  },
+  {
+    "type": "text",
+    "key": "intro"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "text",
+    "key": "prompt"
+  }
+]

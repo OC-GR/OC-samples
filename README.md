@@ -30,3 +30,7 @@ owns plan disclosure, step advancement, and unified summary.
 A future sample Native Agent, Skill, or Tool requires its own approved delivery Story, static logical definition, static execution binding, selected artifact and entrypoint, artifact identity/version/digest validation, and proportionate Pack and Host tests. A module, its source, tests, aggregate output, or an unbound JAR is not routable or executable merely because it exists here.
 
 This repository does not permit discovery, scanning, upload, hot loading, runtime registry mutation, or shared artifact authority. Every binding selects one artifact for one logical capability. A shared artifact requires a separately approved decision and Story.
+
+## Assistant extensions
+
+The [Assistant examples](assistants/README.md) build separately governed Assistant extension packages. The Native capability rules above continue to define the six Native Agent examples.

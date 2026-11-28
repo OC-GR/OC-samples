@@ -1,0 +1,5 @@
+{
+  "title": "${team} project desk",
+  "intro": "Use the ${guideEn} to plan your next step.",
+  "prompt": "Try creating a project handover checklist."
+}

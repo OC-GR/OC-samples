@@ -1,0 +1,5 @@
+{
+  "title": "Welcome to ${team}",
+  "intro": "Ask the ${guideEn} to help you get started.",
+  "prompt": "Try asking for a three-point summary."
+}
