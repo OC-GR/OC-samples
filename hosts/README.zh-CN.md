@@ -15,7 +15,7 @@
 
 ## 本地启动
 
-下文命令均从本仓库的 `clients/oc-host-demo/` 执行。先运行 `npm ci`。启用 JDK 21、Node 24、Python 3、Git 和 rsync，指定本机的 OC checkout 并启动合成后端。
+下文命令均从本仓库的 `hosts/` 执行。先运行 `npm ci`。启用 JDK 21、Node 24、Python 3、Git 和 rsync，指定本机的 OC checkout 并启动合成后端。
 
 ```sh
 export OC_SOURCE=/path/to/OC2-team

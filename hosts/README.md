@@ -13,7 +13,7 @@ A React Web client and a separate Android WebView client call OC's Assistant API
 
 ## Run Web locally
 
-Start in `clients/oc-host-demo/` with Node 24, JDK 21, Python 3, Git, and rsync. Set `OC_SOURCE` to your local `OC2-team` Git checkout. The backend script builds its pinned OC revision and starts a local fixture with synthetic data.
+Start in `hosts/` with Node 24, JDK 21, Python 3, Git, and rsync. Set `OC_SOURCE` to your local `OC2-team` Git checkout. The backend script builds its pinned OC revision and starts a local fixture with synthetic data.
 
 ```sh
 npm ci
