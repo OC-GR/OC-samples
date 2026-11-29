@@ -15,5 +15,6 @@
     <module>capabilities/agents/aq-health-assistant</module>
     <module>capabilities/agents/alex-coverage-advisor</module>
     <module>capabilities/agents/ebc-benefits-advisor</module>
+    <module>capabilities/agents/agentui-risk-dashboard</module>
   </modules>
 </project>
