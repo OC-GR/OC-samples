@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+npm run build:android
+sdk=${ANDROID_HOME:-"$HOME/Library/Android/sdk"}
+build="$sdk/build-tools/${ANDROID_BUILD_TOOLS:-36.0.0}"
+platform="$sdk/platforms/${ANDROID_PLATFORM:-android-37.0}/android.jar"
+output=.run/android
+mkdir -p "$output/classes"
+"$build/aapt2" compile --dir android/res -o "$output/resources.zip"
+"$build/aapt2" link -I "$platform" --manifest android/AndroidManifest.xml \
+  -o "$output/unlinked.apk" "$output/resources.zip"
+javac --release 11 -cp "$platform" -d "$output/classes" android/src/DemoActivity.java
+"$build/d8" --min-api 28 --lib "$platform" --output "$output" "$output/classes"/dev/oc/demo/*.class
+(cd "$output" && zip -q -j unlinked.apk classes.dex)
+"$build/zipalign" -f 4 "$output/unlinked.apk" "$output/aligned.apk"
+if [[ ! -f "$output/debug.keystore" ]]; then
+  keytool -genkeypair -keystore "$output/debug.keystore" -storepass android -keypass android \
+    -alias androiddebugkey -dname 'CN=OC Demo Local Debug' -keyalg RSA -validity 10000
+fi
+"$build/apksigner" sign --ks "$output/debug.keystore" --ks-pass pass:android \
+  --out "$output/oc-demo.apk" "$output/aligned.apk"

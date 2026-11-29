@@ -1,0 +1,32 @@
+:root {
+  color: #18243a;
+  background: #f3f6fb;
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: 860px;
+  height: 100dvh;
+  margin: auto;
+  padding: clamp(12px, 4vw, 36px);
+}
+
+h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); }
+
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.app-header label, .sign-in label { display: flex; align-items: center; gap: 8px; color: #4c5a71; }
+.app-header select, .sign-in input, .sign-in button {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #c3d1e6;
+  border-radius: 8px;
+  background: white;
+  color: #18243a;
+  font: inherit;
+}
+.sign-in { display: grid; align-self: start; gap: 12px; }

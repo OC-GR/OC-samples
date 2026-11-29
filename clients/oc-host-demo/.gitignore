@@ -1,0 +1,6 @@
+.run/
+node_modules/
+dist/
+*.local
+.DS_Store
+__pycache__/

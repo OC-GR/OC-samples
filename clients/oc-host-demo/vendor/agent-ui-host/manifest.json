@@ -1,0 +1,1466 @@
+{
+  "protocol": "enterprise-agent-ui/1",
+  "hostVersion": "0.2.0",
+  "sdkVersion": "0.15.0",
+  "pluginSdkVersion": "1.0",
+  "entries": [
+    {
+      "key": "text",
+      "name": "Text",
+      "component": "Text",
+      "category": "基础展示",
+      "icon": "type",
+      "version": "0.15.0",
+      "description": "单段文本，支持标题、正文与说明样式。",
+      "defaults": {
+        "text": "本季度整体风险可控，亚太市场风险上升，建议关注新加坡敞口。",
+        "variant": "body"
+      },
+      "fields": [
+        {
+          "key": "text",
+          "label": "文本",
+          "type": "textarea",
+          "wide": true
+        },
+        {
+          "key": "variant",
+          "label": "样式",
+          "type": "select",
+          "wide": false,
+          "options": [
+            "body",
+            "caption"
+          ]
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "card",
+      "name": "Card",
+      "component": "Card",
+      "category": "基础展示",
+      "icon": "square",
+      "version": "0.15.0",
+      "description": "带标题与正文的内容容器。",
+      "defaults": {
+        "title": "Q4 风险摘要",
+        "body": "7 个区域中 2 个处于高风险，主要来自市场风险。",
+        "footer": true
+      },
+      "fields": [
+        {
+          "key": "title",
+          "label": "标题",
+          "type": "text",
+          "wide": true
+        },
+        {
+          "key": "body",
+          "label": "正文",
+          "type": "textarea",
+          "wide": true
+        },
+        {
+          "key": "footer",
+          "label": "显示来源说明",
+          "type": "toggle",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "kpi",
+      "name": "KPI",
+      "component": "KPI",
+      "category": "基础展示",
+      "icon": "gauge",
+      "version": "1.0.0",
+      "description": "单个指标及其变化方向。",
+      "defaults": {
+        "label": "净风险敞口",
+        "value": "¥ 4.82 亿",
+        "delta": "+3.4%",
+        "trend": "上升"
+      },
+      "fields": [
+        {
+          "key": "label",
+          "label": "指标名",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "value",
+          "label": "数值",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "delta",
+          "label": "变化",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "trend",
+          "label": "趋势",
+          "type": "select",
+          "wide": false,
+          "options": [
+            "上升",
+            "下降",
+            "持平"
+          ]
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "catalogId": "urn:enterprise:agent-ui:catalog:1",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "delta": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "warning",
+              "critical"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": true,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "row",
+      "name": "Row",
+      "component": "Row",
+      "category": "布局",
+      "icon": "cols",
+      "version": "0.15.0",
+      "description": "水平排列子组件。",
+      "defaults": {
+        "count": 3,
+        "gap": 12,
+        "align": "start"
+      },
+      "fields": [
+        {
+          "key": "count",
+          "label": "子组件数",
+          "type": "number",
+          "wide": false
+        },
+        {
+          "key": "gap",
+          "label": "间距 (px)",
+          "type": "number",
+          "wide": false
+        },
+        {
+          "key": "align",
+          "label": "对齐",
+          "type": "select",
+          "wide": false,
+          "options": [
+            "start",
+            "center",
+            "end"
+          ]
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding",
+        "gap"
+      ]
+    },
+    {
+      "key": "column",
+      "name": "Column",
+      "component": "Column",
+      "category": "布局",
+      "icon": "rows",
+      "version": "0.15.0",
+      "description": "垂直排列子组件。",
+      "defaults": {
+        "count": 3,
+        "gap": 8,
+        "align": "start"
+      },
+      "fields": [
+        {
+          "key": "count",
+          "label": "子组件数",
+          "type": "number",
+          "wide": false
+        },
+        {
+          "key": "gap",
+          "label": "间距 (px)",
+          "type": "number",
+          "wide": false
+        },
+        {
+          "key": "align",
+          "label": "对齐",
+          "type": "select",
+          "wide": false,
+          "options": [
+            "start",
+            "center",
+            "end"
+          ]
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding",
+        "gap"
+      ]
+    },
+    {
+      "key": "datatable",
+      "name": "DataTable",
+      "component": "DataTable",
+      "category": "数据展示",
+      "icon": "table",
+      "version": "1.0.0",
+      "description": "可排序的数据表格。",
+      "catalogId": "urn:enterprise:agent-ui:catalog:1",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string"
+                },
+                "sortable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "key",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "maxItems": 10000
+          },
+          "rowAction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": true,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "defaults": {
+        "title": "待办事项",
+        "items": [
+          {
+            "name": "复核新加坡敞口",
+            "owner": "Chen",
+            "status": "进行中"
+          },
+          {
+            "name": "更新对冲策略",
+            "owner": "Ito",
+            "status": "阻塞"
+          },
+          {
+            "name": "季度报告",
+            "owner": "Park",
+            "status": "已完成"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "title",
+          "label": "标题",
+          "type": "text",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "chart",
+      "name": "Chart",
+      "component": "Chart",
+      "category": "数据展示",
+      "icon": "chart",
+      "version": "1.0.0",
+      "description": "条形图、折线图与饼图，比较分类数据。",
+      "catalogId": "urn:enterprise:agent-ui:catalog:1",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "chartType": {
+            "type": "string",
+            "enum": [
+              "bar",
+              "line",
+              "pie"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "additionalProperties": true
+            },
+            "maxItems": 10000
+          },
+          "clickAction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "chartType",
+          "items"
+        ],
+        "additionalProperties": true,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "defaults": {
+        "title": "各区域高风险项",
+        "unit": "项",
+        "chartType": "bar",
+        "items": [
+          {
+            "label": "亚太",
+            "value": 6
+          },
+          {
+            "label": "欧洲",
+            "value": 4
+          },
+          {
+            "label": "美洲",
+            "value": 7
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "title",
+          "label": "标题",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "unit",
+          "label": "单位",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "chartType",
+          "label": "图表类型",
+          "type": "select",
+          "wide": true,
+          "options": [
+            "bar",
+            "line",
+            "pie"
+          ]
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "textfield",
+      "name": "TextField",
+      "component": "TextField",
+      "category": "表单与交互",
+      "icon": "input",
+      "version": "0.15.0",
+      "description": "单行文本输入，绑定官方 DataModel。",
+      "defaults": {
+        "label": "联系人邮箱",
+        "placeholder": "name@example.com",
+        "required": true
+      },
+      "fields": [
+        {
+          "key": "label",
+          "label": "标签",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "placeholder",
+          "label": "占位文字",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "required",
+          "label": "必填",
+          "type": "toggle",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "checkbox",
+      "name": "Checkbox",
+      "component": "CheckBox",
+      "category": "表单与交互",
+      "icon": "checkbox",
+      "version": "0.15.0",
+      "description": "单个勾选项。",
+      "defaults": {
+        "label": "我已阅读风险提示",
+        "checked": false
+      },
+      "fields": [
+        {
+          "key": "label",
+          "label": "标签",
+          "type": "text",
+          "wide": true
+        },
+        {
+          "key": "checked",
+          "label": "默认勾选",
+          "type": "toggle",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "choice",
+      "name": "ChoicePicker",
+      "component": "ChoicePicker",
+      "category": "表单与交互",
+      "icon": "list",
+      "version": "0.15.0",
+      "description": "单选或多选列表。",
+      "defaults": {
+        "label": "报告频率",
+        "options": "每日, 每周, 每月",
+        "multi": false
+      },
+      "fields": [
+        {
+          "key": "label",
+          "label": "标签",
+          "type": "text",
+          "wide": true
+        },
+        {
+          "key": "options",
+          "label": "选项（逗号分隔）",
+          "type": "text",
+          "wide": true
+        },
+        {
+          "key": "multi",
+          "label": "允许多选",
+          "type": "toggle",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "button",
+      "name": "Button",
+      "component": "Button",
+      "category": "表单与交互",
+      "icon": "pointer",
+      "version": "0.15.0",
+      "description": "触发一个 Action 的按钮。",
+      "defaults": {
+        "label": "生成报告",
+        "variant": "primary",
+        "action": "report.generate"
+      },
+      "fields": [
+        {
+          "key": "label",
+          "label": "按钮文字",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "variant",
+          "label": "样式",
+          "type": "select",
+          "wide": false,
+          "options": [
+            "primary",
+            "default"
+          ]
+        },
+        {
+          "key": "action",
+          "label": "Action 名称",
+          "type": "text",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "capability-profile",
+      "name": "CapabilityProfile",
+      "component": "CapabilityProfile",
+      "category": "数据展示",
+      "icon": "gauge",
+      "version": "1.0.0",
+      "description": "可配置的能力雷达图，支持场景目标、维度明细与评价依据。",
+      "catalogId": "urn:enterprise:agent-ui:catalog:1",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "subjectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "subjectName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "modelVersion": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "sampleData": {
+            "type": "boolean"
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "evidence": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 3,
+            "maxItems": 8
+          },
+          "scores": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "targets": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "targets"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 12
+          },
+          "scenarioId": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "selectedDimensionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "currentColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "targetColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "fillOpacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40
+          },
+          "showDimensions": {
+            "type": "boolean"
+          },
+          "showDetails": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "subjectId",
+          "subjectName",
+          "dimensions",
+          "scores",
+          "scenarios"
+        ],
+        "additionalProperties": true,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "defaults": {
+        "title": "能力画像",
+        "subjectId": "agent-chen",
+        "subjectName": "陈晓宁",
+        "subtitle": "个险代理人 · 虚构档案",
+        "sampleData": true,
+        "modelVersion": "1.0",
+        "dimensions": [
+          {
+            "id": "knowledge",
+            "label": "专业知识",
+            "description": "理解保险责任、责任免除、核保要求与理赔流程，并能准确解释。",
+            "evidence": "产品知识测评、条款讲解演练、核保与理赔案例。"
+          },
+          {
+            "id": "needs",
+            "label": "需求分析",
+            "description": "了解家庭责任、已有保障与预算，识别保障缺口并排列优先级。",
+            "evidence": "需求访谈记录、家庭保障分析案例、预算匹配练习。"
+          },
+          {
+            "id": "planning",
+            "label": "方案规划",
+            "description": "围绕实际需求组合保障，清楚说明方案取舍、限制与费用。",
+            "evidence": "方案评审、保障缺口覆盖情况、方案解释演练。"
+          },
+          {
+            "id": "communication",
+            "label": "沟通表达",
+            "description": "倾听客户顾虑，使用清楚、准确的语言说明保障与限制。",
+            "evidence": "模拟面谈、客户理解确认、异议处理情景练习。"
+          },
+          {
+            "id": "relationship",
+            "label": "客户经营",
+            "description": "持续开展保单检视、续期提醒和理赔协助，维护客户服务关系。",
+            "evidence": "服务记录、保单检视案例、续期与理赔协助练习。"
+          },
+          {
+            "id": "compliance",
+            "label": "合规执业",
+            "description": "遵守适用的销售规范，完成必要告知、隐私保护与过程留痕。",
+            "evidence": "告知与留痕检查、隐私保护测评、销售情景质检。"
+          }
+        ],
+        "scores": {
+          "knowledge": 82,
+          "needs": 76,
+          "planning": 68,
+          "communication": 88,
+          "relationship": 72,
+          "compliance": 94
+        },
+        "scenarios": [
+          {
+            "id": "consultant",
+            "label": "顾问进阶",
+            "targets": {
+              "knowledge": 85,
+              "needs": 85,
+              "planning": 85,
+              "communication": 85,
+              "relationship": 85,
+              "compliance": 95
+            }
+          },
+          {
+            "id": "newcomer",
+            "label": "新人培养",
+            "targets": {
+              "knowledge": 75,
+              "needs": 70,
+              "planning": 65,
+              "communication": 75,
+              "relationship": 65,
+              "compliance": 90
+            }
+          },
+          {
+            "id": "service",
+            "label": "续期服务",
+            "targets": {
+              "knowledge": 80,
+              "needs": 80,
+              "planning": 75,
+              "communication": 85,
+              "relationship": 90,
+              "compliance": 95
+            }
+          }
+        ],
+        "scenarioId": "consultant",
+        "selectedDimensionId": "planning",
+        "fillOpacity": 12,
+        "showDimensions": true,
+        "showDetails": true
+      },
+      "fields": [
+        {
+          "key": "title",
+          "label": "标题",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "subjectName",
+          "label": "评估对象",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "subtitle",
+          "label": "对象说明",
+          "type": "text",
+          "wide": true
+        },
+        {
+          "key": "currentColor",
+          "label": "当前能力颜色",
+          "type": "color",
+          "wide": false
+        },
+        {
+          "key": "targetColor",
+          "label": "目标线颜色",
+          "type": "color",
+          "wide": false
+        },
+        {
+          "key": "fillOpacity",
+          "label": "填充强度 (%)",
+          "type": "number",
+          "wide": true
+        },
+        {
+          "key": "showDimensions",
+          "label": "显示能力维度明细",
+          "type": "toggle",
+          "wide": true
+        },
+        {
+          "key": "showDetails",
+          "label": "显示底部评价说明",
+          "type": "toggle",
+          "wide": true
+        },
+        {
+          "key": "sampleData",
+          "label": "标记为示例数据",
+          "type": "toggle",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full",
+        "progressive",
+        "on_complete",
+        "streaming",
+        "action"
+      ],
+      "actions": [
+        "capability.dimensionSelect",
+        "capability.scenarioChange"
+      ],
+      "appearance": [
+        "fontFamily",
+        "typography",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "color",
+        "textAlign",
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "expense.approval-form",
+      "name": "Expense Approval",
+      "component": "ExpenseApprovalForm",
+      "category": "已安装插件",
+      "icon": "receipt",
+      "version": "1.0.0",
+      "description": "费用报销审批：等待数据 → 填写意见 → 提交 Mock 审批。",
+      "pluginId": "expense.approval-form",
+      "catalogId": "urn:enterprise:plugin:expense.approval-form",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "reportId": {
+            "type": "string"
+          },
+          "employee": {
+            "type": "string"
+          },
+          "department": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "requireComment": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "desc": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "date",
+                "desc",
+                "amount"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "reportId",
+          "employee",
+          "department",
+          "category",
+          "currency",
+          "amount",
+          "notes",
+          "requireComment",
+          "items"
+        ],
+        "additionalProperties": true
+      },
+      "defaults": {
+        "reportId": "EXP-2026-1142",
+        "employee": "林晓 Lin Xiao",
+        "department": "市场部",
+        "category": "差旅",
+        "amount": 8460,
+        "currency": "CNY",
+        "notes": "上海—新加坡客户拜访，含往返机票与 3 晚住宿。",
+        "requireComment": true,
+        "items": [
+          {
+            "date": "2026-11-03",
+            "desc": "往返机票 PVG–SIN",
+            "amount": 4980
+          },
+          {
+            "date": "2026-11-03",
+            "desc": "酒店 3 晚",
+            "amount": 2760
+          },
+          {
+            "date": "2026-11-05",
+            "desc": "客户餐叙",
+            "amount": 720
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "reportId",
+          "label": "报销单号",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "employee",
+          "label": "员工",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "department",
+          "label": "部门",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "category",
+          "label": "费用类别",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "amount",
+          "label": "金额",
+          "type": "number",
+          "wide": false
+        },
+        {
+          "key": "currency",
+          "label": "币种",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "notes",
+          "label": "备注",
+          "type": "textarea",
+          "wide": true
+        },
+        {
+          "key": "requireComment",
+          "label": "驳回或退回时必须填写意见",
+          "type": "toggle",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full",
+        "on_complete",
+        "action"
+      ],
+      "bundleUrl": "/artifacts/e1b37401-e642-4313-b2e2-9d57c2fe350f/plugin.js",
+      "actions": [
+        "expense.approve",
+        "expense.requestChanges",
+        "expense.reject"
+      ],
+      "appearance": [
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    },
+    {
+      "key": "finance.risk-heatmap",
+      "name": "Risk Heatmap",
+      "component": "RiskHeatmap",
+      "category": "数据展示",
+      "icon": "grid",
+      "version": "2.1.0",
+      "description": "按区域 × 风险类别展示风险值；点击单元格发出 drilldown Action 并展示明细。",
+      "pluginId": "finance.risk-heatmap",
+      "catalogId": "urn:enterprise:plugin:finance.risk-heatmap",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "showLegend": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "maxItems": 2500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": "string",
+                  "enum": [
+                    "APAC",
+                    "EMEA",
+                    "AMER"
+                  ]
+                },
+                "credit": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "market": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "liquidity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "ops": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "region",
+                "group",
+                "credit",
+                "market",
+                "liquidity",
+                "ops"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "title",
+          "asOf",
+          "showLegend",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "defaults": {
+        "title": "区域风险暴露",
+        "asOf": "2026 Q4 · 截至 11-13",
+        "showLegend": true,
+        "rows": [
+          {
+            "group": "APAC",
+            "region": "Japan",
+            "credit": 42,
+            "market": 58,
+            "liquidity": 31,
+            "ops": 55
+          },
+          {
+            "group": "APAC",
+            "region": "Singapore",
+            "credit": 38,
+            "market": 68,
+            "liquidity": 44,
+            "ops": 29
+          },
+          {
+            "group": "APAC",
+            "region": "Australia",
+            "credit": 27,
+            "market": 35,
+            "liquidity": 22,
+            "ops": 41
+          },
+          {
+            "group": "EMEA",
+            "region": "Germany",
+            "credit": 51,
+            "market": 47,
+            "liquidity": 36,
+            "ops": 62
+          },
+          {
+            "group": "EMEA",
+            "region": "United Kingdom",
+            "credit": 45,
+            "market": 73,
+            "liquidity": 52,
+            "ops": 38
+          },
+          {
+            "group": "AMER",
+            "region": "United States",
+            "credit": 33,
+            "market": 61,
+            "liquidity": 28,
+            "ops": 47
+          },
+          {
+            "group": "AMER",
+            "region": "Brazil",
+            "credit": 71,
+            "market": 82,
+            "liquidity": 64,
+            "ops": 58
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "title",
+          "label": "标题",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "asOf",
+          "label": "数据时间",
+          "type": "text",
+          "wide": false
+        },
+        {
+          "key": "showLegend",
+          "label": "显示风险等级图例",
+          "type": "toggle",
+          "wide": true
+        }
+      ],
+      "templates": [
+        "full",
+        "progressive",
+        "streaming",
+        "action"
+      ],
+      "bundleUrl": "/artifacts/31563e9f-65f1-454c-91a4-6f11a938782e/plugin.js",
+      "actions": [
+        "finance.risk.drilldown"
+      ],
+      "appearance": [
+        "backgroundColor",
+        "borderColor",
+        "borderWidth",
+        "borderRadius",
+        "padding"
+      ]
+    }
+  ]
+}

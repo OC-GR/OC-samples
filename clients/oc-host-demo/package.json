@@ -1,0 +1,23 @@
+{
+  "name": "oc-host-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "host": "node --env-file=.env.host vendor/agent-ui-host/serve-host.mjs",
+    "build:android": "vite build --config android/vite.config.js",
+    "test": "node --test verify/*.test.mjs"
+  },
+  "dependencies": {
+    "@aap/chat-ui": "file:vendor/aap-chat-ui-0.1.0.tgz",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.0",
+    "playwright": "1.62.0",
+    "vite": "8.3.8"
+  }
+}

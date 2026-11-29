@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${OC_SOURCE:?Set OC_SOURCE to the local OC checkout}"
+: "${AGENT_UI_RELEASE:=$PWD/vendor/agent-ui-host}"
+OC_REVISION=$(git -C "$OC_SOURCE" rev-parse --verify "${OC_REVISION:-4410dab40b54df4d887f6e8b30068f3f5fdd2874}^{commit}")
+export OC_REVISION
+export OC_API_PORT=${OC_API_PORT:-18881} OC_MANAGEMENT_PORT=${OC_MANAGEMENT_PORT:-18882}
+export OC_DEMO_PG_PORT=${OC_DEMO_PG_PORT:-18853} OC_DEMO_PG_DATABASE=${OC_DEMO_PG_DATABASE:-oc_demo_bff}
+snapshot="$PWD/.run/oc-${OC_REVISION:0:8}"
+mkdir -p "$snapshot"
+if [[ ! -f "$snapshot/frontend/oc/server/agentUiRelease.lock.json" ]]; then
+  git -C "$OC_SOURCE" archive "$OC_REVISION" | tar -xf - -C "$snapshot"
+fi
+node --input-type=module - "$snapshot/frontend/oc/server/agentUiRelease.lock.json" "$AGENT_UI_RELEASE" <<'JS'
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {join} from "node:path";
+const [lock, release] = process.argv.slice(2);
+for (const [name, expected] of Object.entries(JSON.parse(readFileSync(lock, "utf8")).files)) {
+  const file = readFileSync(join(release, name));
+  if (createHash("sha256").update(file).digest("hex") !== expected) throw new Error("AgentUI release hash mismatch for " + name);
+}
+JS
+npm ci --prefix "$snapshot/frontend/oc" --ignore-scripts --no-audit --no-fund
+exec scripts/oc-backend \
+  --oc2.support.simulation.assistant-number=10000001 --oc2.support.simulation.connect-delay=PT2S \
+  --oc2.nudges.integration-ingress.enabled=true --server.forward-headers-strategy=framework \
+  --oc2.e2e.nudge-action-fixtures.enabled=true \
+  --oc2.capabilities.test-fixture-resource=classpath:hr-review-capability-fixture.json,classpath:expense-claim-capability-fixture.json \
+  --oc2.capabilities.test-fixture-binding-resource=classpath:hr-review-binding-fixture.json,classpath:expense-claim-binding-fixture.json \
+  --oc2.capabilities.test-fixture-schema-resource=classpath:capability-schemas-adaptive-ui-fixtures.json,classpath:hr-review-schema-fixture.json,classpath:expense-claim-schema-fixture.json \
+  --oc2.capabilities.test-fixture-action-contract-resource=classpath:hr-review-action-fixture.json,classpath:expense-claim-action-fixture.json \
+  "--oc2.agent-ui.node=$(command -v node)" \
+  "--oc2.agent-ui.adapter=$snapshot/frontend/oc/server/agentUiAdapter.mjs" \
+  "--oc2.agent-ui.manifest=$AGENT_UI_RELEASE/manifest.json" "$@"

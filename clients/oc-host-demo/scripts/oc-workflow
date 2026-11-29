@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+  seed|configure|serve) ;;
+  *) printf 'Usage: scripts/oc-workflow seed|configure|serve\n' >&2; exit 2 ;;
+esac
+snapshot="${OC_SNAPSHOT:-$PWD/.run/oc-76885e22}"
+: "${OC_DEMO_PG_PORT:=18853}"
+: "${OC_DEMO_PG_DATABASE:=oc_demo_workflow}"
+: "${OCD_SYNTHETIC_WORKFLOW_TOKEN:=oc-demo-workflow-fixture}"
+export OCD_SYNTHETIC_WORKFLOW_TOKEN
+provider_base="http://127.0.0.1:${DEMO_WORKFLOW_PROVIDER_PORT:-18866}/"
+credential_environment=OCD_SYNTHETIC_WORKFLOW_TOKEN
+if [[ -n "${OCD_DIFY_WORKFLOW_API_BASE:-}${OCD_DIFY_WORKFLOW_API_KEY:-}" ]]; then
+  : "${OCD_DIFY_WORKFLOW_API_BASE:?Set the HTTPS API base for the test Workflow App}"
+  : "${OCD_DIFY_WORKFLOW_API_KEY:?Inject the test Workflow App key into the backend environment}"
+  if [[ "$OC_DEMO_PG_DATABASE" == oc_demo_workflow ]]; then
+    printf 'Set OC_DEMO_PG_DATABASE to a dedicated external Workflow test database.\n' >&2
+    exit 2
+  fi
+  provider_base=$(node --input-type=module -e '
+    const url = URL.parse(process.env.OCD_DIFY_WORKFLOW_API_BASE);
+    if (!url || url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
+      console.error("Use an HTTPS Workflow API base without credentials, a query or a fragment.");
+      process.exit(2);
+    }
+    console.log(url.href.replace(/\/?$/, "/"));
+  ')
+  credential_environment=OCD_DIFY_WORKFLOW_API_KEY
+  if [[ -n "${OCD_DIFY_WORKFLOW_BRIDGE_PORT:-}" ]]; then
+    provider_base="http://127.0.0.1:$OCD_DIFY_WORKFLOW_BRIDGE_PORT/"
+  fi
+fi
+export SPRING_DATASOURCE_PASSWORD=demo-local
+runtime="$snapshot/backend/app/target/demo-runtime/BOOT-INF/lib"
+classes="$PWD/.run/workflow-classes"
+app="$snapshot/backend/app/target/classes"
+mkdir -p "$classes"
+javac -cp "$app:$runtime/*" -d "$classes" verify/workflow/WorkflowStopPreview.java
+settings=(
+  --spring.profiles.active=local
+  --spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration,org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  --server.address=127.0.0.1 "--server.port=${OC_API_PORT:-18867}" "--management.server.port=${OC_MANAGEMENT_PORT:-18868}"
+  "--spring.datasource.url=jdbc:postgresql://127.0.0.1:$OC_DEMO_PG_PORT/$OC_DEMO_PG_DATABASE"
+  --spring.datasource.username=demo --spring.datasource.hikari.maximum-pool-size=4
+  --oc2.identity.mode=mock --oc2.identity.developer-token.enabled=false --oc2.developer-api.enabled=false
+  '--oc2.identity.mock.tokens[workflow-token].issuer=workflow:preview'
+  '--oc2.identity.mock.tokens[workflow-token].subject=browser-member'
+  "--oc2.native-packs.root=$snapshot/native-packs" --oc2.model.general-chat.require-live=false
+  --oc2.nudges.delivery.enabled=false --oc2.policy.external-egress-enabled=true --oc2.remote-transport.duration=PT60S
+  '--oc2.tenant-connections.profiles[0].tenant-id=a2236be2-f730-4f89-ac4b-0fa6e6e57203'
+  '--oc2.tenant-connections.profiles[0].id=workflow-stop'
+  '--oc2.tenant-connections.profiles[0].name=Demo Workflow'
+  '--oc2.tenant-connections.profiles[0].runtime=DIFY_WORKFLOW'
+  "--oc2.tenant-connections.profiles[0].base-uri=$provider_base"
+  '--oc2.tenant-connections.profiles[0].transport-profile=STREAMING_SSE'
+  "--oc2.tenant-connections.profiles[0].credential-environment=$credential_environment"
+)
+cd "$snapshot/backend"
+exec java -cp "$classes:$app:$runtime/*" com.oc2.core.capability.WorkflowStopPreview "$1" "${settings[@]}"

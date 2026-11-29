@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Orch Chat Demo</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span aria-hidden="true">OC</span> Orch Chat Demo</div>
+      <button id="locale" lang="zh-CN" type="button">中文</button>
+    </header>
+    <form id="host-auth" hidden>
+      <label id="username-label"><span data-label="username"></span> <input id="username" autocomplete="username"></label>
+      <label><span id="identity-label" data-label="password"></span> <input id="identity" name="identity" type="password" autocomplete="current-password" required></label>
+      <button data-label="signIn" type="submit"></button>
+    </form>
+    <nav aria-label="Assistant">
+      <label>Assistant <select id="assistant"></select></label>
+      <button id="new" data-label="new" type="button"></button>
+    </nav>
+    <nav class="tools">
+      <label><span data-label="conversation"></span> <select id="conversation"></select></label>
+      <button id="nudges" type="button">Nudges</button>
+      <button id="close" data-label="close" type="button"></button>
+    </nav>
+    <aside id="inbox" hidden></aside>
+    <p id="welcome" hidden></p>
+    <section id="history" aria-live="polite"></section>
+    <details id="work" hidden><summary data-label="work"></summary><div id="work-content"></div></details>
+    <section id="support" hidden></section>
+    <dialog id="action-confirm">
+      <form method="dialog">
+        <p data-label="confirmAction"></p>
+        <button value="cancel" data-label="cancel"></button>
+        <button value="confirm" data-label="confirm"></button>
+      </form>
+    </dialog>
+    <section id="controls">
+      <div id="tasks"></div>
+      <p id="error" role="alert" hidden></p>
+      <form id="composer">
+        <div class="agent"><label>Agent <select id="agent"></select></label></div>
+        <div class="entry">
+          <textarea id="message" rows="2" required maxlength="12000"></textarea>
+          <button id="send" data-label="send" type="submit"></button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

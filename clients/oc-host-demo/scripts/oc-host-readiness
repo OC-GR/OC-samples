@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${OC_SOURCE:?Set OC_SOURCE to the local OC source checkout}"
+: "${AGENT_UI_RELEASE:=$PWD/vendor/agent-ui-host}"
+export AGENT_UI_RELEASE
+: "${OC_DEMO_PG_DATABASE:=oc_demo_host_readiness}"
+: "${OC_API_PORT:=18890}"
+: "${OC_MANAGEMENT_PORT:=18891}"
+: "${DEMO_READINESS_PORT:=18892}"
+: "${DEMO_READINESS_AGENT_UI_PORT:=18893}"
+export OC_DEMO_PG_DATABASE OC_API_PORT OC_MANAGEMENT_PORT
+export OC_REVISION=3fa05931167372bb469f0cb44d04c30e2aa507f0
+snapshot="$PWD/.run/oc-${OC_REVISION:0:8}"
+parent="http://localhost:$DEMO_READINESS_PORT"
+host="http://127.0.0.1:$DEMO_READINESS_AGENT_UI_PORT"
+proof_dir="$PWD/.run/host-readiness-$DEMO_READINESS_PORT"
+mkdir -p "$proof_dir" "$snapshot"
+if [[ ! -f "$snapshot/frontend/oc/agent-ui-host-probe.html" ]]; then
+  git -C "$OC_SOURCE" archive "$OC_REVISION" | tar -xf - -C "$snapshot"
+fi
+if [[ ! -f "$proof_dir/profiles.json" ]]; then
+  (umask 077; node verify/readiness-profile.mjs "$parent" "$proof_dir")
+fi
+export OC2_HOST_READINESS_BFF_PROOF_KEY
+OC2_HOST_READINESS_BFF_PROOF_KEY=$(< "$proof_dir/proof-key")
+npm ci --prefix "$snapshot/frontend/oc" --ignore-scripts --no-audit --no-fund
+(cd "$snapshot/frontend/oc" && ./node_modules/.bin/vite build \
+  --base /readiness/ --outDir "$proof_dir/client" --emptyOutDir)
+exec scripts/oc-acceptance \
+  "--oc2.host-readiness.bff-profiles=$proof_dir/profiles.json" \
+  "--oc2.host-readiness.script=$snapshot/frontend/oc/server/verifyAgentUiHost.mjs" \
+  "--oc2.host-readiness.release-directory=$AGENT_UI_RELEASE" \
+  "--oc2.host-readiness.origin=$host" "--oc2.host-readiness.parent-origins=$parent" \
+  "--oc2.host-readiness.chromium=${DEMO_CHROMIUM:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}" \
+  "$@"

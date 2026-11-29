@@ -1,8 +1,14 @@
-# OC2 Sample Capabilities
+# OC2 Samples
 
-This repository is the source home for independently buildable OC2 sample Native capability modules. It is not a runtime input and its contents grant no product authority.
+| Example | What it demonstrates |
+| --- | --- |
+| [Native Agent packs](#native-agent-packs) | Six standalone Maven modules that produce capability JARs. |
+| [Assistant extensions](assistants/README.md) | Versioned lifecycle handlers and template-based Assistant extensions. |
+| [OC Host Demo](clients/oc-host-demo/README.md) · [中文启动说明](clients/oc-host-demo/README.zh-CN.md) | React Web and Android WebView clients that call the OC Assistant APIs through a shared local gateway. |
 
-## Modules
+## Native Agent packs
+
+The Native Agent modules are independently buildable sample sources. They are not runtime inputs and grant no product authority.
 
 Each module is standalone and produces exactly one selected JAR for one capability:
 
@@ -30,7 +36,3 @@ owns plan disclosure, step advancement, and unified summary.
 A future sample Native Agent, Skill, or Tool requires its own approved delivery Story, static logical definition, static execution binding, selected artifact and entrypoint, artifact identity/version/digest validation, and proportionate Pack and Host tests. A module, its source, tests, aggregate output, or an unbound JAR is not routable or executable merely because it exists here.
 
 This repository does not permit discovery, scanning, upload, hot loading, runtime registry mutation, or shared artifact authority. Every binding selects one artifact for one logical capability. A shared artifact requires a separately approved decision and Story.
-
-## Assistant extensions
-
-The [Assistant examples](assistants/README.md) build separately governed Assistant extension packages. The Native capability rules above continue to define the six Native Agent examples.

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${OC_SOURCE:?Set OC_SOURCE to the local OC Git checkout}"
+revision=${OC_REVISION:-c6d38d2e26e3ec13a6527554c7c0d17c58b4ceb0}
+revision=$(git -C "$OC_SOURCE" rev-parse --verify "$revision^{commit}")
+snapshot="$PWD/.run/oc-${revision:0:8}"
+options=(
+  --server.address=127.0.0.1
+  "--server.port=${OC_API_PORT:-18848}"
+  "--management.server.port=${OC_MANAGEMENT_PORT:-18849}"
+  --oc2.e2e.fake-model.enabled=true
+  --oc2.e2e.fake-remote-agents.enabled=true
+  --oc2.policy.external-egress-enabled=true
+  "--oc2.native-packs.root=$snapshot/native-packs"
+)
+if [[ "${OC_DEMO_LIVE_LLM:-0}" == 1 ]]; then
+  : "${OC2_MODEL_GENERAL_STRONG_MODEL:?Set the provider model ID}"
+  : "${OC2_MODEL_EXTERNAL_GENERAL_ENDPOINT:?Set the provider API base URL}"
+  : "${OC2_MODEL_EXTERNAL_GENERAL_API_KEY:?Set the provider API key in the backend environment}"
+  # The E2E classpath pins this profile in a test properties file.
+  options+=(
+    --oc2.model.general-chat.require-live=true
+    '--oc2.model-gateway.profiles[general.strong].provider-instance=external.general'
+    "--oc2.model-gateway.profiles[general.strong].model=$OC2_MODEL_GENERAL_STRONG_MODEL"
+  )
+fi
+mkdir -p "$snapshot"
+if [[ ! -e "$snapshot/backend/app/target/.oc-demo-build" ]]; then
+  git -C "$OC_SOURCE" archive "$revision" | tar -xf - -C "$snapshot"
+  (cd "$snapshot/backend" && ./mvnw -q -DskipTests package)
+  touch "$snapshot/backend/app/target/.oc-demo-build"
+fi
+printf 'OC revision %s\n' "$revision"
+cd "$snapshot/backend"
+target=app/target
+mkdir -p "$target/demo-test"
+# Keep the E2E composition while excluding unrelated Spring test applications.
+rsync -a --exclude '*Test.class' --exclude '*Test$*.class' --exclude '*IT.class' \
+  --exclude '*IT$*.class' "$target/test-classes/" "$target/demo-test/"
+python3 - <<'PY'
+from pathlib import Path
+from zipfile import ZipFile
+jar = next(Path("app/target").glob("oc2-backend-*.jar"))
+with ZipFile(jar) as package:
+    for file in package.namelist():
+        if file.startswith("BOOT-INF/lib/") and file.endswith(".jar"):
+            package.extract(file, "app/target/demo-runtime")
+PY
+repository=${OC_MAVEN_REPOSITORY:-"$HOME/.m2/repository"}
+h2="$repository/com/h2database/h2/2.2.224/h2-2.2.224.jar"
+spring_test="$repository/org/springframework/spring-test/6.1.14/spring-test-6.1.14.jar"
+boot_test="$repository/org/springframework/boot/spring-boot-test/3.3.5/spring-boot-test-3.3.5.jar"
+if [[ -n "${OC_DEMO_PG_PORT:-}" ]]; then
+  options+=(
+    "--spring.datasource.url=jdbc:postgresql://127.0.0.1:$OC_DEMO_PG_PORT/${OC_DEMO_PG_DATABASE:-oc_demo}"
+    --spring.datasource.driver-class-name=org.postgresql.Driver
+    --spring.datasource.username=demo
+    --spring.datasource.hikari.maximum-pool-size=4
+  )
+  export SPRING_DATASOURCE_PASSWORD=demo-local
+fi
+exec java -cp "$target/demo-test:$target/classes:$target/demo-runtime/BOOT-INF/lib/*:$h2:$spring_test:$boot_test" \
+  com.oc2.core.testing.Oc2E2eAssistant "${options[@]}" "$@"
