@@ -1,0 +1,6 @@
+[
+  { "type": "text", "key": "title" },
+  { "type": "divider" },
+  { "type": "text", "key": "checklist" },
+  { "type": "text", "key": "contact", "variant": "caption" }
+]

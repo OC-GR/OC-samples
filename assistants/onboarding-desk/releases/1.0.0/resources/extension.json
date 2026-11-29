@@ -1,0 +1,21 @@
+{
+  "id": "samples.onboarding-desk",
+  "version": "1.0.0",
+  "api": 1,
+  "label": "Onboarding Desk",
+  "event": "chat.opened",
+  "entryClass": "org.ocgr.samples.onboarding.OnboardingDeskHandler",
+  "input": {},
+  "parameters": {
+    "desk": 80,
+    "contact": 80
+  },
+  "output": {
+    "desk": 80,
+    "contact": 80
+  },
+  "defaults": {
+    "desk": "Onboarding Desk",
+    "contact": "People Operations"
+  }
+}
